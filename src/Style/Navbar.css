@@ -1,0 +1,62 @@
+
+.blog-navbar {
+  height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeea;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.blog-navbar a {
+  text-decoration: none;
+}
+
+.blog-logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #242424;
+}
+
+.blog-logo span {
+  color: #e77d51;
+}
+
+.blog-nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+}
+
+.blog-nav-links a,
+.login-link {
+  color: #666666;
+}
+
+.blog-nav-links a:hover,
+.login-link:hover {
+  color: #e77d51;
+}
+
+.blog-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 14px;
+}
+
+.write-btn {
+  display: inline-block;
+  background: #e77d51;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.write-btn:hover {
+  background: #c9653d;
+}

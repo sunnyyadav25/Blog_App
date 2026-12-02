@@ -1,0 +1,105 @@
+.create-blog-page {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: #f4f5f9;
+}
+
+.create-blog-container {
+  max-width: 750px;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.create-blog-heading {
+  margin-bottom: 30px;
+}
+
+.create-blog-heading p {
+  color: #e4773f;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.create-blog-heading h1 {
+  margin: 10px 0;
+  color: #202333;
+  font-size: 32px;
+}
+
+.create-blog-heading span {
+  color: #777;
+  font-size: 15px;
+}
+
+.create-blog-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.create-blog-form label {
+  margin: 18px 0 8px;
+  color: #333;
+  font-weight: 600;
+}
+
+.create-blog-form input,
+.create-blog-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.create-blog-form input:focus,
+.create-blog-form textarea:focus {
+  border-color: #e4773f;
+}
+
+.create-blog-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.create-blog-form .create-blog-content {
+  min-height: 220px;
+}
+
+.create-blog-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.create-blog-actions button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #e4773f;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-blog-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.create-blog-actions .cancel-create-btn {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.create-blog-message {
+  margin-top: 15px;
+  color: #287a45;
+  font-weight: 600;
+}
