@@ -10,7 +10,7 @@ import Home from "./Pages/Home";
 import Dashboard from "./Pages/Dashboard";
 
 import UserContext from "./UserContext";
-import CreateBlog from "./Pages/createBlog";
+import CreateBlog from "./Pages/CreateBlog";
 
 function App() {
     const { login, logout } = useContext(UserContext);
