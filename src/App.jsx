@@ -8,9 +8,9 @@ import Login from "./Pages/Login";
 import Register from "./Pages/Register";
 import Home from "./Pages/Home";
 import Dashboard from "./Pages/Dashboard";
-
 import UserContext from "./UserContext";
 import CreateBlog from "./Pages/CreateBlog";
+import BlogDetails from "./Pages/BlogDetails";
 
 function App() {
     const { login, logout } = useContext(UserContext);
@@ -47,7 +47,8 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/dashboard" element={<Dashboard />} />
-                 <Route path="/create-blog" element={<CreateBlog />} />
+                <Route path="/create-blog" element={<CreateBlog />} />
+                <Route path="/blog/:id" element={<BlogDetails />} />
             </Routes>
         </>
     );

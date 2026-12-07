@@ -271,3 +271,19 @@
   margin: 10px 0;
   font-size: 14px;
 }
+
+
+.read-article-btn {
+  display: inline-block;
+  margin-top: 15px;
+  color: #d96e43;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.read-article-btn:hover {
+  color: #a94725;
+  transform: translateX(4px);
+}
+

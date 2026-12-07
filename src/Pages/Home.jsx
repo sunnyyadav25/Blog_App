@@ -14,7 +14,7 @@ function Home() {
 
   const writingPath = user ? "/create-blog" : "/register";
 
-  // Fetch blogs from database
+  // Fetch all public blogs
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
@@ -25,8 +25,9 @@ function Home() {
         const blogData = response.data.blogs || response.data;
 
         setBlogs(Array.isArray(blogData) ? blogData : []);
+
       } catch (err) {
-        console.log(err);
+        console.log("Fetch blogs error:", err);
         setError("Unable to load blogs. Please try again later.");
       } finally {
         setLoading(false);
@@ -116,6 +117,7 @@ function Home() {
           <div className="blog-grid">
             {blogs.map((blog) => (
               <div className="blog-card" key={blog._id}>
+
                 {blog.image && (
                   <img
                     src={blog.image}
@@ -128,6 +130,7 @@ function Home() {
                 )}
 
                 <div className="blog-card-content">
+
                   <h3>{blog.title}</h3>
 
                   <p>
@@ -137,6 +140,15 @@ function Home() {
                   <div className="blog-meta">
                     <span>{blog.author || "Blogger"}</span>
                   </div>
+
+                  {/* Read Full Blog */}
+                  <Link
+                    to={`/blog/${blog._id}`}
+                    className="read-article-btn"
+                  >
+                    Read Full Article →
+                  </Link>
+
                 </div>
               </div>
             ))}
