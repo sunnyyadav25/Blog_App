@@ -16,7 +16,6 @@ const Dashboard = () => {
 
   const API = "https://blog-server2-e29x.onrender.com/blog";
 
-  // JWT Authorization Header
   const getHeaders = () => ({
     Authorization: "Bearer " + localStorage.getItem("token"),
   });
@@ -64,7 +63,9 @@ const Dashboard = () => {
       });
 
       setBlogs((prevBlogs) =>
-        prevBlogs.filter((blog) => String(blog._id || blog.id) !== String(id))
+        prevBlogs.filter(
+          (blog) => String(blog._id || blog.id) !== String(id)
+        )
       );
 
       setMessage("Blog deleted successfully!");
@@ -81,6 +82,7 @@ const Dashboard = () => {
       title: blog.title || "",
       description: blog.description || "",
       content: blog.content || "",
+      image: blog.image || "",
     });
   };
 
@@ -97,6 +99,7 @@ const Dashboard = () => {
           title: editingBlog.title,
           description: editingBlog.description,
           content: editingBlog.content,
+          image: editingBlog.image,
         },
         {
           headers: getHeaders(),
@@ -128,7 +131,9 @@ const Dashboard = () => {
         <div>
           <p className="dashboard-label">BLOGSPACE</p>
           <h1>My Dashboard</h1>
-          <p>Welcome back, {user?.name || user?.username || "Blogger"}!</p>
+          <p>
+            Welcome back, {user?.name || user?.username || "Blogger"}!
+          </p>
         </div>
 
         <button
@@ -172,6 +177,18 @@ const Dashboard = () => {
 
               return (
                 <div className="dashboard-blog-card" key={id}>
+
+                  {blog.image ? (
+                    <img
+                      src={blog.image}
+                      alt={blog.title}
+                      className="dashboard-blog-image"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  ) : null}
+
                   <div>
                     <h3>{blog.title}</h3>
 
@@ -195,6 +212,7 @@ const Dashboard = () => {
                       Delete
                     </button>
                   </div>
+
                 </div>
               );
             })}
@@ -243,6 +261,30 @@ const Dashboard = () => {
               }
               required
             />
+
+            <label>Image URL</label>
+            <input
+              type="url"
+              placeholder="Paste image URL"
+              value={editingBlog.image}
+              onChange={(e) =>
+                setEditingBlog({
+                  ...editingBlog,
+                  image: e.target.value,
+                })
+              }
+            />
+
+            {editingBlog.image && (
+              <img
+                src={editingBlog.image}
+                alt="Blog Preview"
+                className="edit-blog-image-preview"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+            )}
 
             <div className="edit-form-actions">
               <button type="submit" className="update-blog-btn">

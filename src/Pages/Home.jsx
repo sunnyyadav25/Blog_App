@@ -1,52 +1,40 @@
 
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
 import UserContext from "../UserContext";
 import "../Style/Home.css";
 
-const blogs = [
-  {
-    id: 1,
-    category: "Technology",
-    title: "How AI Is Changing the Way We Build Websites",
-    description:
-      "Discover how artificial intelligence is transforming web development and making websites smarter.",
-    author: "Rahul Sharma",
-    date: "Oct 24, 2026",
-    readTime: "5 min read",
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
-  },
-  {
-    id: 2,
-    category: "Lifestyle",
-    title: "Small Habits That Can Change Your Life",
-    description:
-      "Learn how small daily habits can improve your lifestyle, productivity and personal growth.",
-    author: "Priya Verma",
-    date: "Oct 22, 2026",
-    readTime: "4 min read",
-    image:
-      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800",
-  },
-  {
-    id: 3,
-    category: "Programming",
-    title: "Getting Started With the MERN Stack",
-    description:
-      "A beginner-friendly introduction to MongoDB, Express, React and Node.js.",
-    author: "Aman Singh",
-    date: "Oct 20, 2026",
-    readTime: "7 min read",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
-  },
-];
-
 function Home() {
   const { user } = useContext(UserContext);
 
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const writingPath = user ? "/create-blog" : "/register";
+
+  // Fetch blogs from database
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const response = await axios.get(
+          "https://blog-server2-e29x.onrender.com/blog"
+        );
+
+        const blogData = response.data.blogs || response.data;
+
+        setBlogs(Array.isArray(blogData) ? blogData : []);
+      } catch (err) {
+        console.log(err);
+        setError("Unable to load blogs. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlogs();
+  }, []);
 
   return (
     <div className="blog-home">
@@ -118,40 +106,42 @@ function Home() {
           <h2>Explore Recent Blogs</h2>
         </div>
 
-        <div className="blog-grid">
-          {blogs.map((blog) => (
-            <div className="blog-card" key={blog.id}>
-              <img
-                src={blog.image}
-                alt={blog.title}
-                className="blog-image"
-              />
+        {loading ? (
+          <p>Loading blogs...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : blogs.length === 0 ? (
+          <p>No blogs available yet. Be the first to publish!</p>
+        ) : (
+          <div className="blog-grid">
+            {blogs.map((blog) => (
+              <div className="blog-card" key={blog._id}>
+                {blog.image && (
+                  <img
+                    src={blog.image}
+                    alt={blog.title}
+                    className="blog-image"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
 
-              <div className="blog-card-content">
-                <span className="blog-category">
-                  {blog.category}
-                </span>
+                <div className="blog-card-content">
+                  <h3>{blog.title}</h3>
 
-                <h3>{blog.title}</h3>
+                  <p>
+                    {blog.description || blog.content?.slice(0, 150)}
+                  </p>
 
-                <p>{blog.description}</p>
-
-                <div className="blog-meta">
-                  <span>{blog.author}</span>
-                  <span>{blog.date}</span>
-                  <span>{blog.readTime}</span>
+                  <div className="blog-meta">
+                    <span>{blog.author || "Blogger"}</span>
+                  </div>
                 </div>
-
-                <Link
-                  to={`/blog/${blog.id}`}
-                  className="read-blog-link"
-                >
-                  Read Article →
-                </Link>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Write Banner */}

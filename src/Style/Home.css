@@ -8,7 +8,9 @@
   background: #faf9f7;
   color: #252525;
 }
-
+#blogs {
+  scroll-margin-top: 90px;
+}
 /* Hero Section */
 
 .blog-hero {

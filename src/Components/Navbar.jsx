@@ -13,6 +13,17 @@ function Navbar() {
     navigate("/");
   };
 
+  const handleExplore = () => {
+    if (window.location.pathname === "/") {
+      document.getElementById("blogs")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    } else {
+      navigate("/#blogs");
+    }
+  };
+
   return (
     <nav className="blog-navbar">
       <Link to="/" className="blog-logo">
@@ -21,8 +32,14 @@ function Navbar() {
 
       <div className="blog-nav-links">
         <Link to="/">Home</Link>
-        <Link to="/#blogs">Explore</Link>
-        <Link to="/#categories">Categories</Link>
+
+        <button
+          type="button"
+          onClick={handleExplore}
+          className="explore-link"
+        >
+          Explore
+        </button>
 
         {user && (
           <Link to="/dashboard">Dashboard</Link>

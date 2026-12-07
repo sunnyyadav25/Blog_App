@@ -1,3 +1,4 @@
+
 import React, { useContext, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -17,12 +18,19 @@ const CreateBlog = () => {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [imageError, setImageError] = useState(false);
 
   const handleChange = (e) => {
+    const { name, value } = e.target;
+
     setBlog({
       ...blog,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
+
+    if (name === "image") {
+      setImageError(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -83,7 +91,9 @@ const CreateBlog = () => {
         <div className="create-blog-heading">
           <p>BLOGSPACE</p>
           <h1>Create New Blog</h1>
-          <span>Share your thoughts and ideas with the world.</span>
+          <span>
+            Share your thoughts and ideas with the world.
+          </span>
         </div>
 
         <form onSubmit={handleSubmit} className="create-blog-form">
@@ -119,15 +129,35 @@ const CreateBlog = () => {
 
           <label>Image URL (Optional)</label>
           <input
-            type="text"
+            type="url"
             name="image"
             placeholder="Paste your image URL"
             value={blog.image}
             onChange={handleChange}
           />
 
+          {blog.image.trim() !== "" && (
+            <div className="image-preview">
+              <p>Image Preview</p>
+
+              {!imageError ? (
+                <img
+                  src={blog.image}
+                  alt="Blog Preview"
+                  onError={() => setImageError(true)}
+                />
+              ) : (
+                <p className="image-error">
+                  Unable to load image. Please check your image URL.
+                </p>
+              )}
+            </div>
+          )}
+
           {message && (
-            <p className="create-blog-message">{message}</p>
+            <p className="create-blog-message">
+              {message}
+            </p>
           )}
 
           <div className="create-blog-actions">

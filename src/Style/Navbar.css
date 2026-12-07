@@ -47,6 +47,13 @@
   gap: 22px;
   font-size: 14px;
 }
+.explore-link {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
 
 .write-btn {
   display: inline-block;
