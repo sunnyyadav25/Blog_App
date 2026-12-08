@@ -287,3 +287,62 @@
   transform: translateX(4px);
 }
 
+.blog-search-container {
+    max-width: 650px;
+    margin: 30px auto 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.blog-search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+    transition: 0.3s ease;
+}
+
+.blog-search-container input:focus {
+    border-color: #d96e43;
+    box-shadow: 0 0 0 3px rgba(217, 110, 67, 0.12);
+}
+
+.clear-search-btn {
+    padding: 14px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #d96e43;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.blog-message,
+.no-blogs {
+    text-align: center;
+    padding: 35px 15px;
+    color: #555;
+}
+
+.no-blogs h3 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .blog-search-container {
+        margin: 20px 15px 30px;
+    }
+
+    .blog-search-container input {
+        font-size: 13px;
+        padding: 13px;
+    }
+}
+
+
