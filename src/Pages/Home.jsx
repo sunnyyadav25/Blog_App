@@ -14,30 +14,26 @@ function Home() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        const fetchBlogs = async () => {
-            try {
-                setLoading(true);
-                setError("");
-
-                const response = await axios.get(
-                    "https://blog-server2-e29x.onrender.com/blog"
-                );
-
-                setBlogs(
-                    Array.isArray(response.data)
-                        ? response.data
-                        : response.data.blogs || []
-                );
-            } catch (err) {
-                console.log(err);
-                setError("Unable to load blogs. Please try again.");
-            } finally {
-                setLoading(false);
-            }
-        };
-
         fetchBlogs();
     }, []);
+
+    const fetchBlogs = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await axios.get(
+                "https://blog-server2-e29x.onrender.com/blog"
+            );
+
+            setBlogs(Array.isArray(response.data) ? response.data : response.data.blogs || []);
+        } catch (err) {
+            console.log(err);
+            setError("Unable to load blogs. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const handleSearch = async (value) => {
         setSearch(value);
@@ -46,16 +42,7 @@ function Home() {
             setError("");
 
             if (!value.trim()) {
-                const response = await axios.get(
-                    "https://blog-server2-e29x.onrender.com/blog"
-                );
-
-                setBlogs(
-                    Array.isArray(response.data)
-                        ? response.data
-                        : response.data.blogs || []
-                );
-
+                await fetchBlogs();
                 return;
             }
 
@@ -78,30 +65,47 @@ function Home() {
     };
 
     return (
-        <div className="home-page">
+        <div className="blog-home">
 
-            <section className="home-hero">
-                <h1>Discover Stories That Matter</h1>
+            {/* Hero Section */}
+            <section className="blog-hero">
+                <div className="hero-content">
+                    <p className="hero-label">WELCOME TO BLOGSPACE</p>
 
-                <p>
-                    Explore ideas, experiences and stories from
-                    different writers.
-                </p>
+                    <h1>Discover Stories That Matter</h1>
 
-                {user && (
-                    <Link to="/create-blog" className="create-blog-btn">
-                        Write a Blog
-                    </Link>
-                )}
-            </section>
+                    <p className="hero-description">
+                        Explore ideas, experiences and stories from
+                        different writers. Discover something new
+                        and share your own journey with the world.
+                    </p>
 
-            <section className="blogs-section">
-
-                <div className="blogs-heading">
-                    <h2>Explore Blogs</h2>
-                    <p>Discover the latest stories from our community.</p>
+                    <div className="hero-buttons">
+                        {user && (
+                            <Link to="/create-blog" className="hero-btn">
+                                Write a Blog
+                            </Link>
+                        )}
+                    </div>
                 </div>
 
+                <div className="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1455390582262-044cdead277a"
+                        alt="Writing blog"
+                    />
+                </div>
+            </section>
+
+            {/* Blogs Section */}
+            <section className="blogs-section" id="blogs">
+
+                <div className="section-heading">
+                    <p>OUR BLOGS</p>
+                    <h2>Explore Latest Stories</h2>
+                </div>
+
+                {/* Search Bar */}
                 <div className="blog-search-container">
                     <input
                         type="text"
@@ -113,8 +117,8 @@ function Home() {
                     {search && (
                         <button
                             type="button"
-                            onClick={() => handleSearch("")}
                             className="clear-search-btn"
+                            onClick={() => handleSearch("")}
                         >
                             Clear
                         </button>
@@ -131,8 +135,7 @@ function Home() {
                         <p>Try searching with another keyword.</p>
                     </div>
                 ) : (
-                    <div className="blogs-grid">
-
+                    <div className="blog-grid">
                         {blogs.map((blog) => (
                             <div className="blog-card" key={blog._id}>
 
@@ -140,23 +143,29 @@ function Home() {
                                     <img
                                         src={blog.image}
                                         alt={blog.title}
-                                        className="blog-card-image"
+                                        className="blog-image"
                                     />
                                 )}
 
                                 <div className="blog-card-content">
 
-                                    <span className="blog-author">
-                                        By {blog.author || "Blogger"}
+                                    <span className="blog-category">
+                                        BLOGSPACE
                                     </span>
 
                                     <h3>{blog.title}</h3>
 
                                     <p>{blog.description}</p>
 
+                                    <div className="blog-meta">
+                                        <span>
+                                            By {blog.author || "Blogger"}
+                                        </span>
+                                    </div>
+
                                     <Link
                                         to={`/blog/${blog._id}`}
-                                        className="read-article-btn"
+                                        className="read-blog-link"
                                     >
                                         Read Full Article →
                                     </Link>
@@ -164,11 +173,26 @@ function Home() {
                                 </div>
                             </div>
                         ))}
-
                     </div>
                 )}
-
             </section>
+
+            {/* Write Banner */}
+            <section className="write-banner">
+                <h2>Have a Story to Share?</h2>
+
+                <p>
+                    Create your own blog and share your thoughts
+                    with the BlogSpace community.
+                </p>
+
+                {user && (
+                    <Link to="/create-blog" className="write-banner-btn">
+                        Start Writing
+                    </Link>
+                )}
+            </section>
+
         </div>
     );
 }
